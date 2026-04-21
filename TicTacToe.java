@@ -1,34 +1,21 @@
-import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
-    private static char userSymbol;
-    private static char computerSymbol;
-    private static char currentPlayer;
+    // Method to accept user slot input
+    public static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
 
-    public static void toss() {
-        Random rand = new Random();
-        int tossResult = rand.nextInt(2);
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = sc.nextInt();
 
-        if (tossResult == 0) {
-            System.out.println("You won the toss!");
-            userSymbol = 'X';
-            computerSymbol = 'O';
-            currentPlayer = userSymbol;
-        } else {
-            System.out.println("Computer won the toss!");
-            userSymbol = 'O';
-            computerSymbol = 'X';
-            currentPlayer = computerSymbol;
-        }
-
-        System.out.println("Your Symbol: " + userSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
-        System.out.println("First Turn: " + currentPlayer);
+        return slot;
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Tic Tac Toe UC2 ===");
-        toss();
+        System.out.println("=== Tic Tac Toe UC3 ===");
+
+        int userSlot = getUserInput();
+        System.out.println("You selected slot: " + userSlot);
     }
 }
