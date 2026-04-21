@@ -1,29 +1,34 @@
+import java.util.Random;
+
 public class TicTacToe {
 
-    // Function to initialize board
-    public static void initializeBoard(char[][] board) {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
-        }
-    }
+    private static char userSymbol;
+    private static char computerSymbol;
+    private static char currentPlayer;
 
-    // Function to print board
-    public static void printBoard(char[][] board) {
-        System.out.println("Current Board:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
+    public static void toss() {
+        Random rand = new Random();
+        int tossResult = rand.nextInt(2);
+
+        if (tossResult == 0) {
+            System.out.println("You won the toss!");
+            userSymbol = 'X';
+            computerSymbol = 'O';
+            currentPlayer = userSymbol;
+        } else {
+            System.out.println("Computer won the toss!");
+            userSymbol = 'O';
+            computerSymbol = 'X';
+            currentPlayer = computerSymbol;
         }
+
+        System.out.println("Your Symbol: " + userSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println("First Turn: " + currentPlayer);
     }
 
     public static void main(String[] args) {
-        char[][] board = new char[3][3];
-
-        initializeBoard(board);
-        printBoard(board);
+        System.out.println("=== Tic Tac Toe UC2 ===");
+        toss();
     }
 }
