@@ -1,26 +1,38 @@
 public class TicTacToe {
 
-    // Method to convert slot (1–9) into row & column
-    public static int[] convertSlotToIndex(int slot) {
+    // Sample board for validation
+    private static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
 
-        // Adjust to 0-based index
-        int index = slot - 1;
+    // UC5: Validate user move
+    public static boolean isValidMove(int row, int col) {
 
-        int row = index / 3;
-        int col = index % 3;
+        // Check boundaries
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
 
-        return new int[]{row, col};
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Tic Tac Toe UC4 ===");
+        System.out.println("=== Tic Tac Toe UC5 ===");
 
-        int slot = 5; // Example input
+        int row = 1;
+        int col = 1;
 
-        int[] position = convertSlotToIndex(slot);
-
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        if (isValidMove(row, col)) {
+            System.out.println("Move is valid ✅");
+        } else {
+            System.out.println("Invalid move ❌");
+        }
     }
 }
