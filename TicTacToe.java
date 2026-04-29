@@ -1,38 +1,31 @@
 public class TicTacToe {
 
-    // Sample board for validation
+    // Sample board
     private static char[][] board = {
         {'-', '-', '-'},
         {'-', '-', '-'},
         {'-', '-', '-'}
     };
 
-    // UC5: Validate user move
-    public static boolean isValidMove(int row, int col) {
+    // UC6: Place move on board
+    public static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
 
-        // Check boundaries
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
+    // Helper to display board (for testing)
+    public static void displayBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
         }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Tic Tac Toe UC5 ===");
+        System.out.println("=== Tic Tac Toe UC6 ===");
 
-        int row = 1;
-        int col = 1;
-
-        if (isValidMove(row, col)) {
-            System.out.println("Move is valid ✅");
-        } else {
-            System.out.println("Invalid move ❌");
-        }
+        placeMove(1, 1, 'X'); // Example move
+        displayBoard();
     }
 }
